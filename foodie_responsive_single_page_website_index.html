@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foodie — Delicious Food, Delivered</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#FF6B35;
+      --dark:#0f1724;
+      --muted:#64748b;
+      --card:#ffffff;
+      --bg:#f7fbfc;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--dark);-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    /* Nav */
+    header{background:linear-gradient(90deg, rgba(255,107,53,0.06), rgba(255,107,53,0.02));position:sticky;top:0;z-index:40;backdrop-filter: blur(4px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--dark);text-decoration:none;font-weight:600}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:700}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .search{display:flex;gap:8px}
+    .input{flex:1;padding:12px;border-radius:10px;border:1px solid #e6e9ee}
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+    .dish{display:flex;gap:12px;align-items:center}
+    .dish img{width:84px;height:64px;border-radius:10px;object-fit:cover}
+    /* Sections */
+    .section{padding:28px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .menu-card{border-radius:12px;background:linear-gradient(180deg,#fff,#fff);padding:12px;border:1px solid #f0f3f6}
+    .menu-card h3{margin:8px 0 6px}
+    .price{color:var(--accent);font-weight:700}
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    /* Contact */
+    form{display:grid;gap:10px}
+    input, textarea{padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+    /* Footer */
+    footer{border-top:1px solid #eef2f6;padding:22px 0;color:var(--muted);font-size:14px}
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .mobile-show{display:flex}
+    }
+    @media (min-width:901px){.mobile-show{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">F</div>
+        <div>
+          <div style="font-weight:700">Foodie</div>
+          <div style="font-size:12px;color:var(--muted)">Delicious food, delivered fast</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn">Order Now</button>
+        <button class="btn" style="background:transparent;color:var(--accent);border:1px solid var(--accent)">Cart (0)</button>
+        <button class="mobile-show" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Fresh food. Honest ingredients.</h1>
+        <p>We make home-style, chef-curated meals using locally sourced ingredients. Order online and get it delivered hot.</p>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:18px">
+          <div class="card" style="flex:1">
+            <div style="font-weight:600">Today's special</div>
+            <div class="dish" style="margin-top:10px">
+              <img src="https://images.unsplash.com/photo-1604908177522-2bf9d5d8e350?q=80&w=800&auto=format&fit=crop&crop=faces" alt="special">
+              <div>
+                <div style="font-weight:700">Grilled Chicken Bowl</div>
+                <div style="color:var(--muted);font-size:13px">Lemon herb chicken, quinoa, greens</div>
+                <div class="price">$12.99</div>
+              </div>
+            </div>
+          </div>
+          <div style="min-width:180px">
+            <input class="input" placeholder="Enter your postal code" />
+            <button class="btn" style="margin-top:8px;width:100%">Find Restaurants</button>
+          </div>
+        </div>
+
+        <div id="menu" class="section">
+          <h2 style="margin:0 0 12px">Popular dishes</h2>
+          <div class="grid">
+            <div class="menu-card card">
+              <img src="https://images.unsplash.com/photo-1604908554036-2b8e1f8b8f7d?q=80&w=1200&auto=format&fit=crop&crop=faces" style="width:100%;height:140px;object-fit:cover;border-radius:8px">
+              <h3>Margherita Pizza</h3>
+              <p style="margin:6px 0;color:var(--muted)">Fresh mozzarella, basil, tomato sauce</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="price">$9.99</div>
+                <button class="btn" onclick="addToCart('Margherita Pizza',9.99)">Add</button>
+              </div>
+            </div>
+
+            <div class="menu-card card">
+              <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=1200&auto=format&fit=crop&crop=faces" style="width:100%;height:140px;object-fit:cover;border-radius:8px">
+              <h3>Burger Classic</h3>
+              <p style="margin:6px 0;color:var(--muted)">Beef patty, cheddar, house sauce</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="price">$11.50</div>
+                <button class="btn" onclick="addToCart('Burger Classic',11.5)">Add</button>
+              </div>
+            </div>
+
+            <div class="menu-card card">
+              <img src="https://images.unsplash.com/photo-1543779502-3b2f9e6f1f3f?q=80&w=1200&auto=format&fit=crop&crop=faces" style="width:100%;height:140px;object-fit:cover;border-radius:8px">
+              <h3>Vegan Bowl</h3>
+              <p style="margin:6px 0;color:var(--muted)">Roasted veg, tahini, brown rice</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="price">$10.00</div>
+                <button class="btn" onclick="addToCart('Vegan Bowl',10)">Add</button>
+              </div>
+            </div>
+
+            <div class="menu-card card">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop&crop=faces" style="width:100%;height:140px;object-fit:cover;border-radius:8px">
+              <h3>Chocolate Lava Cake</h3>
+              <p style="margin:6px 0;color:var(--muted)">Warm, gooey center</p>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="price">$6.50</div>
+                <button class="btn" onclick="addToCart('Lava Cake',6.5)">Add</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Your Cart</h3>
+          <div id="cart-list" style="min-height:120px;color:var(--muted)">No items yet.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div style="font-weight:700">Total: <span id="cart-total">$0.00</span></div>
+            <button class="btn" onclick="checkout()">Checkout</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4 style="margin:0 0 8px">Opening hours</h4>
+          <div style="color:var(--muted);font-size:14px">Mon–Sun: 10:00 AM — 10:00 PM</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted)">Free delivery on orders over $20</div>
+        </div>
+      </aside>
+
+    </section>
+
+    <section id="gallery" class="section">
+      <h2 style="margin:0 0 12px">Gallery</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&crop=faces" alt="1">
+        <img src="https://images.unsplash.com/photo-1512058564366-c9e3f2f7d3c0?q=80&w=800&auto=format&fit=crop&crop=faces" alt="2">
+        <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?q=80&w=800&auto=format&fit=crop&crop=faces" alt="3">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&crop=faces" alt="4">
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 style="margin:0 0 12px">About us</h2>
+      <p style="color:var(--muted);max-width:760px">Foodie started with a simple idea: good food should be accessible, simple, and made from ingredients you can trust. Our chefs create rotating seasonal menus and every plate is made to order.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 style="margin:0 0 12px">Contact & Bookings</h2>
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:18px">
+        <div class="card">
+          <form onsubmit="event.preventDefault();submitContact()">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" placeholder="Email" required />
+            <textarea id="message" rows="4" placeholder="Message or booking details"></textarea>
+            <button class="btn" style="margin-top:8px">Send Message</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4 style="margin:0 0 8px">Visit us</h4>
+          <div style="color:var(--muted)">123 Flavor Street<br>Food City, FC 45678<br>Phone: (123) 456-7890</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>© <span id="year"></span> Foodie — All rights reserved</div>
+      <div style="color:var(--muted)">Made with ❤️ • Simple food website template</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple cart logic
+    const cart = [];
+    function addToCart(name, price){
+      cart.push({name,price});
+      renderCart();
+    }
+    function renderCart(){
+      const list = document.getElementById('cart-list');
+      const totalEl = document.getElementById('cart-total');
+      if(cart.length === 0){ list.innerHTML = 'No items yet.'; totalEl.textContent = '$0.00'; return; }
+      list.innerHTML = '';
+      let total = 0;
+      cart.forEach((it, i) => {
+        total += it.price;
+        const row = document.createElement('div');
+        row.style.display='flex';row.style.justifyContent='space-between';row.style.marginBottom='8px'
+        row.innerHTML = `<div style=\"font-size:14px\">${it.name}</div><div style=\"font-weight:700\">$${it.price.toFixed(2)} <button style=\"margin-left:8px;padding:6px;border-radius:8px;border:1px solid #eee;background:#fff;cursor:pointer\" onclick=\"removeItem(${i})\">x</button></div>`;
+        list.appendChild(row);
+      });
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      document.querySelector('button[onclick^="checkout"]').disabled = false;
+    }
+    function removeItem(index){ cart.splice(index,1); renderCart(); }
+    function checkout(){ if(cart.length===0){ alert('Your cart is empty'); return;} alert('Checkout not connected in this template — total: ' + document.getElementById('cart-total').textContent); }
+
+    // Contact form
+    function submitContact(){
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      alert('Thanks, ' + name + '! We received your message and will reply to ' + email + '.');
+      document.getElementById('name').value='';document.getElementById('email').value='';document.getElementById('message').value='';
+    }
+
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleMenu(){ alert('Mobile nav placeholder — this template hides desktop nav on small screens. Customize as needed.'); }
+  </script>
+</body>
+</html>
